@@ -1,0 +1,433 @@
+<!DOCTYPE html><html lang="id"><head><base target="_top"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#12303a;--mut:#5d7681;--nav:#0d3340;--p:#08758a;--pd:#055a6b;--bg:#eef4f5;--ln:#d3e0e3;--bad:#b93c12}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:72px}
+header{background:var(--nav);color:#fff;height:56px;padding:0 14px;display:flex;align-items:center;gap:10px}
+.brand b{display:block;font-size:16px;font-weight:600;line-height:1.2}.brand small{color:#ffffffb3;font-size:12px}
+.user{margin-left:auto;font-size:13px;background:#ffffff24;border-radius:99px;padding:3px 12px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;overflow-x:auto;background:#fff;border-top:1px solid var(--ln)}
+nav button{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:74px;min-height:58px;padding:6px 8px;background:none;color:var(--mut);border:0;border-radius:0;font-size:11px;white-space:nowrap}
+nav button:hover{background:var(--bg)}
+nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav .on{color:var(--p);font-weight:600;box-shadow:inset 0 3px 0 var(--p)}
+main{padding:14px;max-width:1280px}
+.jd{font-size:22px;font-weight:600;margin:2px 0 14px}h3{font-size:16px;margin:16px 0 6px}
+.card{background:#fff;border:1px solid var(--ln);border-radius:6px;padding:14px;margin-bottom:12px}
+.grid{display:grid;gap:10px}.grid>.card{margin:0;border-left:3px solid var(--p)}
+label{display:block;font-size:13px;font-weight:500;color:var(--mut)}small{color:var(--mut)}
+input,select,textarea,button{font:inherit;min-height:44px;border-radius:6px;border:1px solid #b9ccd2;padding:8px 10px}
+input,select,textarea{width:100%;background:#fff;color:var(--ink);margin-top:3px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--p);outline-offset:1px}
+button{background:var(--p);color:#fff;border-color:var(--p);font-weight:500;cursor:pointer}button:hover{background:var(--pd)}button:disabled{opacity:.6}
+button[onclick*="hapus"],button[onclick*="buang"],button[onclick^="bersih"]{background:#fff;color:var(--bad);border-color:#e3b9a9}
+button[onclick*="hapus"]:hover,button[onclick*="buang"]:hover,button[onclick^="bersih"]:hover{background:#fbeee9}
+button[onclick^="edit"]{background:#fff;color:var(--p)}button[onclick^="edit"]:hover{background:#e8f4f6}td button{min-height:32px;padding:2px 10px;font-size:13px}summary{cursor:pointer;font-weight:600}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th{background:#e4eef1;font-weight:600}td,th{border-bottom:1px solid var(--ln);padding:7px 8px;text-align:left;white-space:nowrap}tbody tr:hover td{background:#f5fafb}
+.bad{color:var(--bad);font-weight:600}.big{font-size:26px;font-weight:600;line-height:1.25;font-variant-numeric:tabular-nums}
+.bars{display:flex;align-items:flex-end;gap:2px;height:110px}.bars i{flex:1;background:var(--p);min-height:2px;border-radius:2px 2px 0 0}
+#login{display:grid;min-height:100vh}
+.lp{background:var(--nav);color:#fff;padding:28px 22px 76px;position:relative;overflow:hidden}
+.lp h1{font-size:30px;font-weight:600;margin:14px 0 4px}.lp p{margin:0;color:#ffffffb8;max-width:30ch}
+.lp .w{position:absolute;left:0;bottom:0;width:100%;height:60px}
+.lf{width:100%;max-width:400px;margin:0 auto;padding:26px 22px;align-self:center}.lf h2{margin:0 0 12px}.lf label{margin-bottom:10px}
+@media(min-width:768px){.grid{grid-template-columns:repeat(2,1fr)}#login{grid-template-columns:1.1fr 1fr}.lp{padding:56px 48px}.lp h1{font-size:42px}.lp .w{height:130px}}
+@media(min-width:1024px){body{padding:0}nav{top:56px;bottom:0;right:auto;width:232px;flex-direction:column;background:var(--nav);border:0;padding-top:8px}
+nav button{flex-direction:row;gap:12px;min-height:46px;padding:0 20px;font-size:14px;color:#ffffffbf}nav button:hover{background:#12404d}
+nav .on{background:#164553;color:#fff;box-shadow:inset 3px 0 0 #4fc3d4}main{margin-left:232px;padding:22px 28px}.grid{grid-template-columns:repeat(4,1fr)}}
+canvas{border:1px dashed #889;background:#fff;touch-action:none;width:100%;max-width:300px;height:auto}.ttd{width:260px;max-width:100%}
+@media print{.ttd input{border:0;text-align:center;padding:0;min-height:0}td,th{white-space:normal;font-size:11px}.scroll{overflow:visible}nav,header,button,.noprint,.jd{display:none}body{padding:0;background:#fff}main{margin:0;padding:0}.card{border:0}.grid>.card{border-left:0}}
+</style></head><body><div id="app"></div>
+<script>
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+let S=null,D={},page='Ringkasan',bulan=new Date().toLocaleDateString('sv').slice(0,7);
+const call=(fn,args,ok)=>google.script.run.withSuccessHandler(ok||(()=>{})).withFailureHandler(e=>{alert(e.message);if(/Sesi/.test(e.message)){S=null;render()}})[fn](...args);
+
+let UNIT=['Blower','Pompa ekualisasi','Pompa resirkulasi internal','Diffuser & media MBBR','Screen / grease trap','Bak sedimentasi','Klorinator','Panel listrik','Lainnya'];
+let JENIS=['Pemeriksaan rutin','Pembersihan','Pelumasan','Servis','Penyedotan lumpur','Penggantian','Perbaikan'];
+const CEK={'Blower':'Bunyi dan getaran|Suhu motor|Arus (A)|Tekanan keluaran|Oli, belt, filter udara|Blower cadangan','Pompa':'Bunyi dan arus|Kebocoran seal dan pipa|Debit resirkulasi internal|Pelampung dan alternasi pompa','Screen & grease trap':'Sampah dan lemak','Ekualisasi':'Level air|Bau dan endapan','Anoksik':'Mixer|DO (mg/L)','Aerob MBBR':'DO (mg/L)|Sebaran gelembung udara|Pergerakan media MBBR|Diffuser|Busa dan warna air','Sedimentasi':'Lumpur dan scum|Kejernihan air','Klorinator':'Stok klorin|Pompa dosing dan selang|Sisa klor outlet (mg/L)','Panel listrik':'Indikator dan alarm|Mode operasi|Kabel, MCB, kontaktor','Outlet & lumpur':'Debit efluen (m³/hari)|pH outlet|Warna dan bau efluen|Bak penampung / drying bed lumpur'};
+// Baku mutu Permen LH/BPLH 11/2025 (media air, >50 m3/hari): [min,max]
+let BM={BOD:[0,30],COD:[0,100],TSS:[0,30],minyak:[0,5],amonia:[0,10],fecal:[0,1000],pH:[6,9],klor:[0,1]};
+// Field: nama:Label:tipe
+const F={
+Harian:'tanggal:Tanggal:date,debitIn:Debit influen m³,debitOut:Debit efluen m³,phIn:pH inlet,phOut:pH outlet,suhu:Suhu °C,doAnoksik:DO anoksik,doAerob:DO aerob,resirkulasi:Resirkulasi m³/hari,sisaKlor:Sisa klor,listrik:Listrik kWh,klorin:Klorin kg,lumpur:Lumpur disedot m³,catatan:Catatan:text',
+KualitasAir:'bulan:Bulan:month,titik:Titik:Inlet|Outlet,BOD:BOD,COD:COD,TSS:TSS,minyak:Minyak & lemak,amonia:Amonia,fecal:Fecal coliform,pH:pH,klor:Sisa klorin,salmonella:Salmonella:|Negatif|Positif,shigella:Shigella:|Negatif|Positif,vibrio:Vibrio cholerae:|Negatif|Positif,streptococcus:Streptococcus:|Negatif|Positif',
+Perawatan:'tanggal:Tanggal:date,unit:Unit:'+UNIT.join('|')+',jenis:Jenis:'+JENIS.join('|')+',uraian:Uraian:text,kondisi:Kondisi:Baik|Perlu perbaikan|Rusak,tindakLanjut:Tindak lanjut:text,biaya:Biaya Rp,jadwalBerikut:Jadwal berikutnya:date'};
+const fields=(n,semua)=>n==='KualitasAir'
+  ?[['bulan','Bulan','month'],['titik','Titik','Inlet|Outlet'],...(D.Opsi||[]).filter(o=>o.jenis==='air'&&(semua||o.aktif==='ya')).map(o=>[o.id,o.label,o.tipe==='pn'?'|Negatif|Positif':'number'])]
+  :n==='Perawatan'?[['tanggal','Tanggal','date'],['unit','Unit',UNIT.join('|')],['jenis','Jenis',JENIS.join('|')],['uraian','Uraian','text'],['kondisi','Kondisi','Baik|Perlu perbaikan|Rusak'],['tindakLanjut','Tindak lanjut','text'],['biaya','Biaya Rp'],['jadwalBerikut','Jadwal berikutnya','date']]
+  :n==='Harian'
+  ?[['tanggal','Tanggal','date'],...(D.Parameter||[]).filter(p=>semua||p.aktif==='ya').sort((a,b)=>/^meter/.test(b.id)-/^meter/.test(a.id)).map(p=>[p.id,p.label]),['catatan','Catatan','text']]
+  :F[n].split(',').map(x=>x.split(':'));
+function input([k,l,t='number']){
+  const a='name="'+k+'"';
+  const el=t.includes('|')?'<select '+a+'>'+t.split('|').map(o=>'<option>'+esc(o)+'</option>').join('')+'</select>':'<input '+a+' type="'+t+'" '+(t==='number'?'step="any" min="0"':'')+'>';
+  return '<label>'+esc(l)+el+'</label>';
+}
+const vals=()=>Object.fromEntries([...document.querySelectorAll('#f [name]')].map(e=>[e.name,e.value]));
+const reload=()=>call('ambil',[S.token],d=>{D=d;render()});
+
+const tickJam=()=>{const e=$('jam');if(e)e.textContent=new Date().toLocaleTimeString('id-ID',{timeZone:'Asia/Makassar',hour:'2-digit',minute:'2-digit'}).replace('.',':')+' WITA'};
+const jamTampil=x=>{const j=x.jamInput||'';if(!j)return '';return j.slice(0,10)===String(x.tanggal||'').split('-').reverse().join('-')?j.slice(11):j.slice(0,5)+' '+j.slice(11)};
+const TETES='<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C8 8 5.5 11 5.5 14.5a6.5 6.5 0 0013 0C18.5 11 16 8 12 2.5z" fill="#4fc3d4"/></svg>';
+const IK={Ringkasan:'<rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/>',Checklist:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2h9"/>',Harian:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',KualitasAir:'<path d="M12 3C8.5 8 6 10.5 6 14a6 6 0 0012 0c0-3.5-2.5-6-6-11z"/>',Perawatan:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',Logbook:'<path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3V4z"/><path d="M8 4v13"/>','Logbook Checklist':'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',Laporan:'<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>','Analisa Otomatis':'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>','SPO IPAL':'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>','SPO Aplikasi':'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',Akun:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'};
+const LB={KualitasAir:'Kualitas air','Logbook Checklist':'Logbook checklist','Analisa Otomatis':'Analisa otomatis'}, lb=m=>LB[m]||m;
+function render(){
+  bangunOpsi();
+  if(!S){$('app').innerHTML='<div id="login"><div class="lp">'+TETES+'<h1>Logbook IPAL</h1><p>RSUD Beriman Balikpapan, sistem MLE-MBBR</p><svg class="w" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q50 10 100 30T200 30T300 30T400 30V60H0Z" fill="#164553"/><path d="M0 44Q50 26 100 44T200 44T300 44T400 44V60H0Z" fill="#08758a"/></svg></div><div class="lf"><h2>Masuk</h2><label>Username<input id="u" autocomplete="username"></label><label>Password<input id="p" type="password" autocomplete="current-password" onkeydown="if(event.key===\'Enter\')masuk()"></label><p><button onclick="masuk()">Masuk</button></p></div></div>';return}
+  const menu=S.wajibGanti?['Akun']:['Ringkasan','Checklist','Harian','KualitasAir','Perawatan','Logbook','Logbook Checklist','Laporan','Analisa Otomatis','SPO IPAL','SPO Aplikasi','Akun'];
+  if(!menu.includes(page))page=menu[0];
+  $('app').innerHTML='<header>'+TETES+'<div class="brand"><b>Logbook IPAL</b><small>RSUD Beriman Balikpapan</small></div><div style="margin-left:auto;display:flex;gap:8px"><span class="user" id="jam" style="margin:0"></span><span class="user" style="margin:0">'+esc(S.username)+'</span></div></header><nav>'+menu.map(m=>'<button class="'+(m===page?'on':'')+'" onclick="page=\''+m+'\';EDIT=null;render()"><svg viewBox="0 0 24 24" aria-hidden="true">'+IK[m]+'</svg>'+lb(m)+'</button>').join('')+'</nav><main id="m"></main>';
+  $('m').innerHTML='<h2 class="jd noprint">'+lb(page)+'</h2>'+(page==='Ringkasan'?ringkasan():page==='Akun'?akun():page==='Checklist'?checklist():page==='Laporan'?laporan():page==='Logbook'?logbook():page==='Logbook Checklist'?logCek():page==='Analisa Otomatis'?analisa():page==='SPO IPAL'?spo():page==='SPO Aplikasi'?spoApp():form(page));
+  if(EDIT&&EDIT.n===page)isiEdit();
+  tickJam();
+  if(page==='SPO IPAL'&&$('sk'))spoSiap();
+}
+function masuk(){call('login',[$('u').value,$('p').value],r=>{S=r;page='Ringkasan';r.wajibGanti?render():reload()})}
+
+function form(n){
+  const f=fields(n), list=(D[n]||[]).slice().reverse().slice(0,62);
+  return banner(n)+(n==='Harian'&&S.role==='admin'?kelola():n==='KualitasAir'?kelolaOpsi('air'):n==='Perawatan'?kelolaOpsi('unit')+kelolaOpsi('jenis'):'')+'<div class="card" id="f" '+(n==='Harian'?'oninput="hitung()" onchange="hitung()"':'')+'><div class="grid">'+f.map(input).join('')+'</div><p><button onclick="kirim(\''+n+'\')">'+simpanLabel(n)+'</button></p></div><div class="card scroll"><table><tr>'+f.map(x=>'<th>'+esc(x[1])+'</th>').join('')+'<th>Jam input (WITA)</th><th></th></tr>'+list.map((r,i)=>'<tr>'+f.map(([k])=>'<td class="'+(n==='KualitasAir'&&r.titik==='Outlet'&&lewat(k,r[k])?'bad':'')+'">'+esc(r[k])+'</td>').join('')+'<td>'+esc(r.jamInput||'-')+'</td><td><button onclick="edit(\''+n+'\','+i+')">Edit</button> '+(S.role==='admin'?'<button onclick="buang(\''+n+'\','+i+')">Hapus</button>':'')+'</td></tr>').join('')+'</table></div>';
+}
+const op=j=>(D.Opsi||[]).filter(o=>o.jenis===j&&o.aktif==='ya');
+const nm=k=>((D.Opsi||[]).find(o=>o.id===k)||{}).label||k;
+let GR=[];
+function cek(ekstra){
+  const m={};
+  (D.Opsi||[]).filter(o=>o.jenis==='cek'&&(o.aktif==='ya'||(ekstra&&ekstra(o)))).forEach(o=>(m[o.grup]=m[o.grup]||[]).push(o.label));
+  return Object.fromEntries(Object.entries(m).map(([g,a])=>[g,a.join('|')]));
+}
+function bangunOpsi(){
+  if(!(D.Opsi||[]).length)return;
+  BM={};op('air').forEach(o=>{if(o.tipe!=='pn'&&(o.min!==''||o.maks!==''))BM[o.id]=[o.min===''?-Infinity:+o.min,o.maks===''?Infinity:+o.maks]});
+  UNIT=op('unit').map(o=>o.label);JENIS=op('jenis').map(o=>o.label);
+}
+function kelolaOpsi(j){
+  if(S.role!=='admin')return '';
+  const jud={cek:'butir checklist',air:'parameter kualitas air',unit:'unit perawatan',jenis:'jenis perawatan'}[j], L=op(j), a=o=>esc(o.id);
+  let h='<details class="card"><summary>Kelola '+jud+' (admin)</summary>';
+  if(j==='cek'){GR=[...new Set(L.map(o=>o.grup))];h+=GR.map((g,i)=>'<p><b>Grup</b> <input id="gr_'+i+'" value="'+esc(g)+'" maxlength="60"> <button onclick="ubahGrup('+i+')">Ganti nama grup</button></p>').join('')}
+  h+=L.map(o=>'<p><input id="e_'+a(o)+'" value="'+esc(o.label)+'" maxlength="60">'+(j==='cek'?' <input id="g_'+a(o)+'" value="'+esc(o.grup)+'" maxlength="60" title="Grup">':'')+(j==='air'&&o.tipe!=='pn'?' <input id="mn_'+a(o)+'" type="number" step="any" placeholder="Min" value="'+esc(o.min)+'" style="width:90px"> <input id="mx_'+a(o)+'" type="number" step="any" placeholder="Maks" value="'+esc(o.maks)+'" style="width:90px">':'')+' <button onclick="ubahOp(\''+a(o)+'\')">Simpan</button> <button onclick="hapusOp(\''+a(o)+'\')">Hapus</button></p>').join('');
+  h+='<hr><label>Tambah baru<input id="ol_'+j+'" maxlength="60" placeholder="Nama"></label>';
+  if(j==='cek')h+='<label>Grup<input id="og_'+j+'" maxlength="60" placeholder="mis. Blower"></label>';
+  if(j==='air')h+='<label>Jenis isian<select id="ot_'+j+'"><option value="angka">Angka</option><option value="pn">Negatif / Positif</option></select></label><label>Batas minimum (opsional)<input id="on_'+j+'" type="number" step="any"></label><label>Batas maksimum (opsional)<input id="ox_'+j+'" type="number" step="any"></label>';
+  return h+'<p><button onclick="tambahOp(\''+j+'\')">Tambah</button></p></details>';
+}
+const tambahOp=j=>{const v=k=>$(k+j)?$(k+j).value:'';call('tambahOpsi',[S.token,j,v('ol_'),v('og_'),v('ot_'),v('on_'),v('ox_')],reload)};
+const ubahOp=id=>{const v=k=>$(k+id)?$(k+id).value:'';call('ubahOpsi',[S.token,id,v('e_'),v('g_'),v('mn_'),v('mx_')],()=>{alert('Diperbarui');reload()})};
+const hapusOp=id=>{if(confirm('Hapus dari formulir? Data lama tetap tersimpan.'))call('hapusOpsi',[S.token,id],reload)};
+const ubahGrup=i=>call('ubahGrup',[S.token,GR[i],$('gr_'+i).value],()=>{alert('Grup diperbarui');reload()});
+const SPOAPP=[{"h": "Pengertian", "t": "p", "v": "Aplikasi Logbook IPAL adalah aplikasi web (Google Apps Script dan Google Sheets) untuk mencatat data operasional, checklist, kualitas air, dan perawatan IPAL, serta menghasilkan ringkasan dan laporan bulanan yang dapat dicetak."}, {"h": "Tujuan", "t": "ol", "v": ["Menyeragamkan cara pencatatan data IPAL.", "Menjaga data akurat, lengkap, dan dapat ditelusuri.", "Mempercepat penyusunan laporan bulanan.", "Menjaga keamanan data operasional rumah sakit."]}, {"h": "Kebijakan", "t": "ol", "v": ["Setiap pengguna memakai akun pribadi. Username dan password tidak boleh dipinjamkan atau dibagikan.", "Data dicatat pada hari pemeriksaan. Pengisian susulan dilakukan segera dan dijelaskan di kolom catatan. Jam input tercatat otomatis oleh aplikasi (WITA) dan tidak berubah saat data diedit.", "Akses dibagi dua peran: petugas (mengisi, mengedit, dan menandatangani sebagai petugas) dan admin (semua hak petugas, ditambah menghapus data, mengelola pengguna dan daftar, mengunggah SPO, serta menandatangani sebagai penanggung jawab).", "Link aplikasi dan akses Google Sheet hanya diberikan kepada pihak yang berwenang.", "Angka baku mutu dan target di aplikasi harus sama dengan persetujuan lingkungan RS dan ditinjau penanggung jawab IPAL secara berkala.", "Laporan yang dicetak dari aplikasi menjadi arsip resmi setelah ditandatangani."]}, {"h": "A. Masuk ke aplikasi", "t": "ol", "v": ["Buka link aplikasi yang diberikan penanggung jawab IPAL.", "Masukkan username dan password, lalu klik Masuk.", "Pada login pertama, aplikasi meminta ganti password. Gunakan minimal 8 karakter yang berbeda dari password awal.", "Bila salah memasukkan password berulang kali, akun terkunci sementara. Tunggu sebentar atau minta admin mengatur ulang password.", "Sesi login berakhir otomatis setelah beberapa jam. Bila muncul pesan sesi berakhir, masuk kembali.", "Setelah selesai, klik Keluar di menu Akun, terutama bila memakai perangkat bersama."]}, {"h": "B. Pengisian rutin oleh petugas", "t": "ol", "v": ["Checklist: pilih tanggal dan shift, beri nilai Baik atau Tidak Baik pada setiap butir, isi hasil ukur atau keterangan, tulis catatan temuan, lalu klik Simpan checklist.", "Harian: pilih tanggal, isi angka meteran influen dan efluen. Debit dihitung otomatis dari selisih meteran hari ini dan kemarin. Isi parameter lain, lalu klik Simpan.", "Bila meteran diganti atau dikembalikan ke nol, atau data kemarin belum ada, isi debit secara manual dan jelaskan di catatan.", "Kualitas Air: setelah hasil laboratorium keluar, pilih bulan dan titik (Inlet atau Outlet), isi nilai parameter, lalu simpan. Baris Outlet yang melebihi baku mutu ditandai merah.", "Perawatan: catat tanggal, unit, jenis kegiatan, uraian, kondisi, tindak lanjut, biaya, dan jadwal berikutnya.", "Periksa menu Ringkasan untuk melihat peringatan. Bila ada kondisi di luar target, tindak lanjuti sesuai SPO 4 IPAL."]}, {"h": "C. Koreksi data", "t": "ol", "v": ["Bila ada salah input atau kolom yang belum terisi, klik Edit pada baris data (atau pada entri Riwayat untuk checklist).", "Perbaiki atau lengkapi isian, lalu klik Simpan perubahan. Klik Batal bila tidak jadi.", "Tanggal yang salah boleh dikoreksi. Bila di tanggal tujuan sudah ada data, aplikasi menolak; edit data di tanggal tersebut.", "Bila tanggal meteran dikoreksi, buka dan simpan ulang data hari berikutnya supaya debitnya dihitung ulang.", "Menghapus data hanya dilakukan admin, dan hanya untuk data yang benar-benar keliru atau ganda.", "Setiap edit, penimpaan, dan penghapusan tercatat otomatis di sheet LogEdit (waktu, akun, dan isi sebelum diubah). Admin meninjau sheet ini bila ada pertanyaan tentang perubahan data."]}, {"h": "D. Penyusunan laporan bulanan", "t": "ol", "v": ["Pastikan data bulan tersebut lengkap: Harian, Checklist, Kualitas Air, dan Perawatan. Hari yang belum terisi terlihat di menu Logbook dan Logbook Checklist.", "Buka Ringkasan dan pilih periode untuk memeriksa angka, diagram, dan peringatan.", "Buka Logbook, Logbook Checklist, dan Laporan. Periksa baris rata-rata dan status baku mutu.", "Buka Analisa Otomatis sebagai bahan kesimpulan dan rekomendasi. Penanggung jawab IPAL menilai dan menyesuaikannya sebelum dipakai.", "Petugas dan penanggung jawab IPAL mengisi nama dan menandatangani langsung di layar pada menu Logbook dan Logbook Checklist, lalu klik Simpan. Tanda tangan penanggung jawab hanya bisa dilakukan akun admin.", "Klik Cetak / PDF, periksa hasil cetak, lalu arsipkan bersama laporan hasil uji laboratorium.", "Perubahan data setelah penandatanganan tidak membatalkan tanda tangan otomatis. Bila data diubah setelah ditandatangani, cetak dan tandatangani ulang."]}, {"h": "E. Pengelolaan oleh admin", "t": "ol", "v": ["Pengguna: menu Akun memungkinkan menambah akun baru dengan password sementara, atau mengatur ulang password. Pengguna wajib menggantinya saat login pertama. Akun yang tidak lagi bertugas dinonaktifkan dengan mengganti password dan membatasi akses Google Sheet.", "Parameter harian: di halaman Harian, panel Kelola parameter untuk menambah, mengubah nama, dan menghapus parameter. Parameter meteran tidak dapat dihapus.", "Butir checklist, parameter air, unit, dan jenis perawatan: gunakan panel Kelola di halaman masing-masing. Mengubah nama ikut memperbarui riwayat, dan menghapus hanya menyembunyikan dari formulir.", "Baku mutu: batas minimum dan maksimum parameter air diatur di panel Kelola parameter kualitas air. Perubahan batas memengaruhi status data lama. Catat tanggal dan alasan perubahan.", "Tinjau daftar dan baku mutu setiap kali peraturan atau persetujuan lingkungan berubah.", "Dokumen SPO: unggah SPO yang sudah ditandatangani di menu SPO IPAL sesuai format nama KODE_Judul-Singkat_RevNN_YYYYMMDD. Revisi baru diunggah dengan nomor revisi berikutnya, sedangkan revisi lama tetap tersimpan sebagai riwayat."]}, {"h": "F. Keamanan dan cadangan data", "t": "ol", "v": ["Salin (Make a copy) Google Sheet aplikasi secara berkala, minimal sekali sebulan setelah laporan selesai, dan simpan salinannya di lokasi terpisah milik RS.", "Batasi akses edit Google Sheet hanya untuk admin dan penanggung jawab IPAL.", "Jangan menyimpan data pasien atau identitas pribadi di kolom catatan.", "Laporkan segera ke penanggung jawab IPAL bila ada akun yang diduga dipakai orang lain."]}, {"h": "G. Bila aplikasi tidak dapat dipakai", "t": "ol", "v": ["Catat sementara pada formulir kertas Checklist Harian dan lembar data harian, beri tanggal dan paraf.", "Setelah aplikasi pulih, input data susulan dan tulis \"data susulan\" di catatan.", "Laporkan gangguan yang berlangsung lama ke penanggung jawab IPAL."]}, {"h": "Unit terkait", "t": "p", "v": "Instalasi Kesehatan Lingkungan, IPSRS, unit pengelola sistem informasi RS (bila ada), manajemen RS."}, {"h": "Dokumen terkait", "t": "p", "v": "SPO IPAL 1–4, Checklist Harian (kertas), laporan hasil uji laboratorium, persetujuan lingkungan RS."}];
+const SPOEXT=['pdf','docx','doc','png','jpg','jpeg'];
+const spoMax=k=>(D.SPO||[]).filter(r=>r.kode===k).sort((a,b)=>b.revisi.localeCompare(a.revisi));
+function spoNama(){
+  const d=(D.SPOdaftar||[]).find(x=>x.kode===$('sk').value), f=$('sf').files[0], ext=f?f.name.split('.').pop().toLowerCase():'pdf';
+  return d?d.kode+'_'+d.slug+'_Rev'+($('sr').value||'00')+'_'+($('st').value||'YYYY-MM-DD').replace(/-/g,'')+'.'+ext:'';
+}
+function spoSiap(){ // isi revisi berikutnya dan tampilkan nama file
+  const a=spoMax($('sk').value)[0];$('sr').value=a?String(+a.revisi+1).padStart(2,'0'):'00';spoPratinjau();
+}
+const spoPratinjau=()=>{$('sn').textContent='Nama file: '+spoNama()};
+function spoUnggah(){
+  const f=$('sf').files[0];
+  if(!f)return alert('Pilih file dulu.');
+  if(!SPOEXT.includes(f.name.split('.').pop().toLowerCase()))return alert('Format harus PDF, Word, PNG, atau JPG.');
+  if(f.size>8*1024*1024)return alert('Ukuran file maksimal 8 MB.');
+  const b=$('su');b.disabled=true;b.textContent='Mengunggah...';
+  const r=new FileReader();
+  const gagal=e=>{alert(e.message);b.disabled=false;b.textContent='Unggah';if(/Sesi/.test(e.message)){S=null;render()}};
+  r.onload=()=>google.script.run.withSuccessHandler(n=>{alert('Terunggah sebagai '+n);reload()}).withFailureHandler(gagal).unggahSpo(S.token,$('sk').value,$('sr').value,$('st').value,f.name,String(r.result).split(',')[1]);
+  r.onerror=()=>gagal({message:'File tidak terbaca.'});
+  r.readAsDataURL(f);
+}
+function spoUnduh(k,v){
+  call('unduhSpo',[S.token,k,v],r=>{
+    const by=Uint8Array.from(atob(r.data),c=>c.charCodeAt(0)), u=URL.createObjectURL(new Blob([by],{type:r.mime})), a=document.createElement('a');
+    a.href=u;a.download=r.nama;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+  });
+}
+const spoHapus=(k,v)=>{if(confirm('Hapus '+k+' revisi '+v+'? File dipindahkan ke tempat sampah Google Drive.'))call('hapusSpo',[S.token,k,v],reload)};
+function spo(){
+  const L=D.SPOdaftar||[], adm=S.role==='admin', hariIni=new Date().toLocaleDateString('sv');
+  const baris=L.map(d=>{const a=spoMax(d.kode)[0];return '<tr><td>'+esc(d.kode)+'</td><td>'+esc(d.judul)+'</td><td>'+(a?'Rev '+esc(a.revisi)+' · '+esc(a.tanggalTerbit):'Belum diunggah')+'</td><td>'+esc(a?a.namaFile:d.kode+'_'+d.slug+'_Rev00_YYYYMMDD.pdf')+'</td><td>'+(a?'<button onclick="spoUnduh(\''+esc(a.kode)+'\',\''+esc(a.revisi)+'\')">Unduh</button>':'')+'</td></tr>'}).join('');
+  const riw=(D.SPO||[]).slice().sort((a,b)=>a.kode.localeCompare(b.kode)||b.revisi.localeCompare(a.revisi)).map(r=>'<tr><td>'+esc(r.kode)+'</td><td>Rev '+esc(r.revisi)+'</td><td>'+esc(r.tanggalTerbit)+'</td><td>'+esc(r.namaFile)+'</td><td>'+esc(r.akun+' · '+r.waktu)+'</td><td><button onclick="spoUnduh(\''+esc(r.kode)+'\',\''+esc(r.revisi)+'\')">Unduh</button> '+(adm?'<button onclick="spoHapus(\''+esc(r.kode)+'\',\''+esc(r.revisi)+'\')">Hapus</button>':'')+'</td></tr>').join('');
+  return '<div class="card"><h3>Daftar SPO</h3><div class="scroll"><table><tr><th>Kode</th><th>Judul</th><th>Versi terbaru</th><th>Nama file</th><th></th></tr>'+baris+'</table></div><p><small>Format nama file: <b>KODE_Judul-Singkat_RevNN_YYYYMMDD.ekstensi</b>, misalnya SPO-IPAL-01_Pengoperasian-IPAL-Harian_Rev00_20261222.pdf (RevNN = nomor revisi, tanggal = tanggal terbit). Nama dibuat otomatis saat mengunggah.</small></p></div>'
+  +(adm?'<div class="card" id="fs"><h3>Unggah SPO (admin)</h3><div class="grid"><label>SPO<select id="sk" onchange="spoSiap()">'+L.map(d=>'<option value="'+esc(d.kode)+'">'+esc(d.kode+' · '+d.judul)+'</option>').join('')+'</select></label><label>Nomor revisi<input id="sr" value="00" maxlength="2" oninput="spoPratinjau()"></label><label>Tanggal terbit<input id="st" type="date" value="'+hariIni+'" oninput="spoPratinjau()"></label><label>File (PDF, Word, PNG, JPG, maks 8 MB)<input id="sf" type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" onchange="spoPratinjau()"></label></div><p id="sn"></p><p><button id="su" onclick="spoUnggah()">Unggah</button></p></div>':'')
+  +'<div class="card"><h3>Riwayat revisi</h3><div class="scroll"><table><tr><th>Kode</th><th>Revisi</th><th>Terbit</th><th>Nama file</th><th>Diunggah</th><th></th></tr>'+(riw||'<tr><td colspan="6">Belum ada file diunggah.</td></tr>')+'</table></div></div>';
+}
+function spoApp(){
+  const meta=[['No. Dokumen','SPO-APP-01 [nomor RS diisi]'],['No. Revisi','00'],['Tanggal terbit','[diisi]'],['Ditetapkan oleh','Direktur RSUD Beriman Balikpapan']];
+  return '<div class="card"><h2>SPO Penggunaan Aplikasi Logbook IPAL</h2><div class="scroll"><table>'+meta.map(m=>'<tr><td><b>'+m[0]+'</b></td><td>'+m[1]+'</td></tr>').join('')+'</table></div>'
+  +SPOAPP.map(s=>(/^[A-G]\./.test(s.h)?'<h4 style="margin:14px 0 4px">':'<h3>')+esc(s.h)+(/^[A-G]\./.test(s.h)?'</h4>':'</h3>')+(s.t==='p'?'<p style="margin:4px 0">'+esc(s.v)+'</p>':'<ol style="margin:4px 0;padding-left:22px">'+s.v.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>')).join('')
+  +'<table style="margin-top:16px"><tr><th>Disusun oleh</th><th>Diperiksa oleh</th><th>Disetujui oleh</th></tr><tr><td>Penanggung jawab IPAL<br><br><br>Nama: [diisi]</td><td>Kepala Instalasi Kesehatan Lingkungan<br><br><br>Nama: [diisi]</td><td>Direktur<br><br><br>Nama: [diisi]</td></tr></table></div><button class="noprint" onclick="print()">Cetak / PDF</button>';
+}
+function kelola(){
+  return '<details class="card"><summary>Kelola parameter (admin)</summary>'+(D.Parameter||[]).filter(p=>p.aktif==='ya').map(p=>'<p><input id="e_'+esc(p.id)+'" value="'+esc(p.label)+'" maxlength="40"> <button onclick="ubahParam(\''+esc(p.id)+'\')">Simpan nama</button> <button onclick="buangParam(\''+esc(p.id)+'\')">Hapus</button></p>').join('')+'<label>Parameter baru<input id="pn" maxlength="40" placeholder="mis. TDS mg/L"></label><p><button onclick="call(\'tambahParameter\',[S.token,$(\'pn\').value],reload)">Tambah</button></p></details>';
+}
+function ubahParam(id){call('ubahParameter',[S.token,id,$('e_'+id).value],()=>{alert('Nama diperbarui');reload()})}
+function buangParam(id){if(confirm('Hapus parameter ini dari formulir? Data lama tetap tersimpan.'))call('hapusParameter',[S.token,id],reload)}
+function hitung(){
+  const q=n=>document.querySelector('#f [name="'+n+'"]'), t=q('tanggal').value;
+  const kemarin=t?new Date(Date.parse(t)-864e5).toISOString().slice(0,10):'';
+  const lalu=(D.Harian||[]).find(r=>r.tanggal===kemarin)||{};
+  [['meterIn','debitIn'],['meterOut','debitOut']].forEach(([m,d])=>{
+    const a=q(m),b=q(d);if(!a||!b)return;
+    const x=a.value!==''&&lalu[m]?Math.round((a.value-lalu[m])*100)/100:-1;
+    if(x>=0){b.value=x;b.readOnly=true}else if(b.readOnly){b.value='';b.readOnly=false}
+  });
+}
+const lewat=(k,v)=>v!==''&&(BM[k]?(+v<BM[k][0]||+v>BM[k][1]):v==='Positif');
+let EDIT=null;
+const EDKEY={Harian:['tanggal'],KualitasAir:['bulan','titik'],Perawatan:['tanggal','unit','jenis'],Checklist:['tanggal','shift']};
+const edit=(n,i)=>{EDIT={n:n,rec:D[n].slice().reverse()[i],sisa:[]};page=n;render();window.scrollTo(0,0)};
+const batalEdit=()=>{EDIT=null;render()};
+const banner=n=>EDIT&&EDIT.n===n?'<div class="card noprint" style="border-left:3px solid #ef6c00">Mengedit data <b>'+esc(EDKEY[n].map(k=>EDIT.rec[k]).join(' · '))+'</b>. Perbaiki yang salah atau lengkapi yang kosong, lalu klik Simpan perubahan. <button onclick="batalEdit()">Batal</button></div>':'';
+const simpanLabel=n=>EDIT&&EDIT.n===n?'Simpan perubahan':'Simpan';
+function isiEdit(){
+  const rec=EDIT.rec;
+  document.querySelectorAll('#f [name]').forEach(e=>{
+    const v=rec[e.name];if(v===undefined)return;
+    if(e.tagName==='SELECT'&&![...e.options].some(o=>o.value===v))e.add(new Option(v,v));
+    e.value=v;
+  });
+  if(EDIT.n==='Checklist'){
+    const pakai=new Set();
+    document.querySelectorAll('.c').forEach(e=>{
+      const pre=e.dataset.i+': ', baris=rec.hasil.split('\n').find(l=>l.indexOf(pre)===0);
+      if(baris===undefined)return;
+      pakai.add(baris);const sisa=baris.slice(pre.length);
+      const m=sisa.match(/^(Tidak Baik|Baik)(?: (.*))?$/);
+      e.value=m?m[1]:'';e.nextElementSibling.value=m?(m[2]||''):sisa.trim();
+    });
+    EDIT.sisa=rec.hasil.split('\n').filter(l=>l&&!pakai.has(l)); // butir yang sudah dihapus dari daftar tetap dipertahankan
+  }
+  if(EDIT.n==='Harian')hitung();
+}
+function kirim(n){call('simpan',[S.token,n,vals(),EDIT&&EDIT.n===n?EDIT.rec:null],()=>{alert(EDIT&&EDIT.n===n?'Perubahan tersimpan':'Tersimpan');EDIT=null;reload()})}
+function buang(n,i){if(confirm('Hapus data ini?'))call('hapus',[S.token,n,D[n].slice().reverse()[i]],reload)}
+
+function checklist(){
+  return banner('Checklist')+kelolaOpsi('cek')+'<div class="card" id="f"><div class="grid">'+input(['tanggal','Tanggal','date'])+input(['shift','Shift','Pagi|Siang|Malam'])+'</div>'+Object.entries(cek()).map(([g,s])=>'<h3>'+g+'</h3><div class="grid">'+s.split('|').map(x=>'<label>'+x+'<select class="c" data-i="'+esc(g+' - '+x)+'"><option value="">-</option><option>Baik</option><option>Tidak Baik</option></select><input class="h" placeholder="Hasil ukur / keterangan"></label>').join('')+'</div>').join('')+input(['catatan','Catatan temuan dan tindak lanjut','text'])+'<p><button onclick="kirimCek()">'+(EDIT&&EDIT.n==='Checklist'?'Simpan perubahan':'Simpan checklist')+'</button></p></div><div class="card"><h3>Riwayat</h3>'+(D.Checklist||[]).slice(-14).reverse().map((r,i)=>'<details><summary>'+esc(r.tanggal+' '+r.shift+' · '+r.petugas+(r.jamInput?' · input '+r.jamInput:''))+'</summary><p><button onclick="edit(\'Checklist\','+i+')">Edit</button></p><pre style="white-space:pre-wrap">'+esc(r.hasil+'\n'+r.catatan)+'</pre></details>').join('')+'</div>';
+}
+function kirimCek(){
+  const h=[...document.querySelectorAll('.c')].map(e=>{const k=e.nextElementSibling.value;return e.value||k?e.dataset.i+': '+e.value+' '+k:''}).filter(Boolean).join('\n');
+  const ed=EDIT&&EDIT.n==='Checklist', lama=ed?EDIT.rec:null;
+  call('simpan',[S.token,'Checklist',{...vals(),hasil:[h,...(ed?EDIT.sisa:[])].filter(Boolean).join('\n')},lama],()=>{alert(ed?'Perubahan tersimpan':'Tersimpan');EDIT=null;reload()});
+}
+
+const WARNA=['#08758a','#2e7d32','#ef6c00','#8e24aa','#00838f','#c62828','#6d4c41','#9aa5b1'];
+function pie(judul,data){
+  const d=data.filter(x=>x[1]>0), t=d.reduce((a,x)=>a+x[1],0);
+  if(!t)return '<div class="card"><b>'+esc(judul)+'</b><p>Belum ada data.</p></div>';
+  let a0=-Math.PI/2, sv='';
+  d.forEach((x,i)=>{
+    const c=x[2]||WARNA[i%WARNA.length];
+    if(d.length===1){sv+='<circle cx="60" cy="60" r="55" fill="'+c+'"/>';return}
+    const a1=a0+x[1]/t*2*Math.PI, P=a=>(60+55*Math.cos(a)).toFixed(2)+' '+(60+55*Math.sin(a)).toFixed(2);
+    sv+='<path d="M60 60 L'+P(a0)+' A55 55 0 '+(a1-a0>Math.PI?1:0)+' 1 '+P(a1)+' Z" fill="'+c+'" stroke="#fff" stroke-width="1"/>';a0=a1;
+  });
+  const lg=d.map((x,i)=>'<div><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:'+(x[2]||WARNA[i%WARNA.length])+'"></span> '+esc(x[0])+': <b>'+x[1]+'</b> ('+Math.round(x[1]/t*100)+'%)</div>').join('');
+  return '<div class="card"><b>'+esc(judul)+'</b><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px"><svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Diagram lingkaran '+esc(judul)+'">'+sv+'</svg><div style="font-size:13px">'+lg+'</div></div></div>';
+}
+function ringkasan(){
+  const h=(D.Harian||[]).filter(r=>r.tanggal.startsWith(bulan)).sort((a,b)=>a.tanggal.localeCompare(b.tanggal));
+  const num=k=>h.filter(r=>r[k]!=='').map(r=>+r[k]), sum=a=>a.reduce((x,y)=>x+y,0), avg=k=>num(k).length?(sum(num(k))/num(k).length).toFixed(2):'-';
+  const rasio=h.filter(r=>+r.debitIn&&r.resirkulasi!==''&&r.resirkulasi!==undefined&&!isNaN(r.resirkulasi)).map(r=>r.resirkulasi/r.debitIn);
+  const P=D.Perawatan||[], latest={};P.slice().sort((a,b)=>a.tanggal.localeCompare(b.tanggal)).forEach(r=>latest[r.unit]=r);
+  const w=[];
+  h.forEach(r=>{const t=r.tanggal+': ';
+    if(r.doAerob!==''&&(r.doAerob<2||r.doAerob>4))w.push(t+'DO aerob '+r.doAerob+' (target 2–4). Cek blower, filter udara, diffuser.');
+    if(r.doAnoksik!==''&&r.doAnoksik>=0.5)w.push(t+'DO anoksik tinggi. Cek resirkulasi dan mixer.');
+    if(+r.debitIn&&r.resirkulasi!==''&&r.resirkulasi!==undefined){const x=r.resirkulasi/r.debitIn;if(x<2||x>4)w.push(t+'rasio resirkulasi '+x.toFixed(1)+'× (target 2–4×).')}
+    if(r.phOut!==''&&lewat('pH',r.phOut))w.push(t+'pH outlet '+r.phOut+' di luar 6–9.');
+    if(r.sisaKlor!==''&&(r.sisaKlor<0.2||r.sisaKlor>1))w.push(t+'sisa klor '+r.sisaKlor+' (target 0,2–1).');
+    if(r.debitIn>150)w.push(t+'debit melebihi kapasitas 150 m³.')});
+  (D.KualitasAir||[]).filter(r=>r.bulan===bulan&&r.titik==='Outlet').forEach(r=>{const x=Object.keys(r).filter(k=>lewat(k,r[k])).map(nm);if(x.length)w.push('Uji outlet melebihi baku mutu: '+x.join(', ')+(x.length>1?' (Berat: lapor pimpinan).':' (Sedang: uji ulang 1–3 hari).'))});
+  Object.values(latest).forEach(r=>{if(r.jadwalBerikut&&new Date(r.jadwalBerikut)-Date.now()<7*864e5)w.push('Jadwal '+r.unit+': '+r.jadwalBerikut)});
+  W=w;
+  const [th,bl]=bulan.split('-').map(Number), hari=new Date(th,bl,0).getDate(), now=new Date();
+  const ber=now.getFullYear()===th&&now.getMonth()+1===bl?now.getDate():new Date(th,bl-1,1)>now?0:hari;
+  const di=n=>(D[n]||[]).filter(q=>(q.tanggal||q.bulan||'').startsWith(bulan)), Pb=di('Perawatan'), Cb=di('Checklist');
+  const HJ='#2e7d32',MR='#c62828',AB='#9aa5b1',OR='#ef6c00';
+  const stat=fields('Harian',true).filter(([k,l,t])=>!t&&!/^meter/.test(k)&&num(k).length).map(([k,l])=>{const v=num(k);return [l,avg(k),'terendah '+Math.min(...v)+' · tertinggi '+Math.max(...v)+(PIL.includes(k)?' · total '+sum(v).toLocaleString('id'):'')]});
+  const kartu=[['Hari terisi',h.length+' / '+hari,hari-h.length>0?'belum terisi '+Math.max(ber-h.length,0)+' hari':'lengkap']];
+  if(num('debitIn').length)kartu.push(['% kapasitas (150 m³/hari)',(avg('debitIn')/1.5).toFixed(0)+'%','']);
+  if(rasio.length)kartu.push(['Rasio resirkulasi',(sum(rasio)/rasio.length).toFixed(2)+'×','']);
+  kartu.push(...stat,['Perawatan bulan ini',Pb.length+' kegiatan','biaya Rp '+sum(Pb.map(q=>+q.biaya||0)).toLocaleString('id')],['Checklist terisi',Cb.length+' kali','']);
+  const pies=[pie('Kelengkapan data harian',[['Terisi',h.length,HJ],['Belum terisi',Math.max(ber-h.length,0),AB]])];
+  [['doAerob','DO aerob (2–4 mg/L)',r=>r.doAerob>=2&&r.doAerob<=4],['doAnoksik','DO anoksik (< 0,5 mg/L)',r=>r.doAnoksik<0.5],['phOut','pH outlet (6–9)',r=>!lewat('pH',r.phOut)],['sisaKlor','Sisa klor (0,2–1 mg/L)',r=>r.sisaKlor>=0.2&&r.sisaKlor<=1],['debitIn','Debit ≤ kapasitas 150 m³',r=>r.debitIn<=150]].forEach(([k,l,f])=>{
+    const v=h.filter(r=>r[k]!==''&&r[k]!==undefined); if(!v.length)return;
+    const ok=v.filter(f).length; pies.push(pie(l,[['Sesuai target',ok,HJ],['Di luar target',v.length-ok,MR]]));
+  });
+  if(rasio.length){const ok=rasio.filter(x=>x>=2&&x<=4).length;pies.push(pie('Rasio resirkulasi (2–4×)',[['Sesuai target',ok,HJ],['Di luar target',rasio.length-ok,MR]]))}
+  const O=(D.KualitasAir||[]).find(q=>q.bulan===bulan&&q.titik==='Outlet')||{}, air=op('air');
+  if(O.titik){const u=air.filter(o=>O[o.id]),bad=u.filter(o=>lewat(o.id,O[o.id])).length;pies.push(pie('Uji outlet terhadap baku mutu',[['Memenuhi',u.length-bad,HJ],['Tidak memenuhi',bad,MR],['Belum diuji',air.length-u.length,AB]]))}
+  else pies.push(pie('Uji outlet terhadap baku mutu',[]));
+  const kd={};Pb.forEach(q=>kd[q.kondisi]=(kd[q.kondisi]||0)+1);
+  pies.push(pie('Kondisi hasil perawatan',[['Baik',kd['Baik']||0,HJ],['Perlu perbaikan',kd['Perlu perbaikan']||0,OR],['Rusak',kd['Rusak']||0,MR]]));
+  const un={};Pb.forEach(q=>un[q.unit]=(un[q.unit]||0)+1);
+  pies.push(pie('Kegiatan perawatan per unit',Object.entries(un)));
+  let cb=0,ct=0,cu=0;Cb.forEach(q=>q.hasil.split('\n').filter(Boolean).forEach(l=>/: Tidak Baik/.test(l)?ct++:/: Baik/.test(l)?cb++:cu++));
+  pies.push(pie('Hasil checklist',[['Baik',cb,HJ],['Tidak baik',ct,MR],['Hasil ukur saja',cu,AB]]));
+  const max=Math.max(...num('debitIn'),1);
+  return '<label class="noprint">Periode<input type="month" value="'+bulan+'" onchange="bulan=this.value;render()"></label><h3>Ringkasan '+bulan+'</h3><div class="grid">'+kartu.map(k=>'<div class="card">'+esc(k[0])+'<div class="big">'+esc(k[1])+'</div><small>'+esc(k[2])+'</small></div>').join('')+'</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px">'+pies.join('')+'</div><div class="card">Debit influen harian<div class="bars">'+h.map(r=>'<i title="'+r.tanggal+': '+esc(r.debitIn)+'" style="height:'+(r.debitIn/max*100)+'%"></i>').join('')+'</div></div><div class="card"><h3>Peringatan</h3>'+(w.map(x=>'<p class="bad">'+esc(x)+'</p>').join('')||'Tidak ada peringatan dari data yang terisi.')+'</div><button class="noprint" onclick="print()">Cetak / PDF</button>';
+}
+
+function akun(){
+  return '<div class="card">'+(S.wajibGanti?'<p class="bad">Ganti password awal terlebih dahulu.</p>':'')+'<label>Password lama<input type="password" id="pl"></label><label>Password baru<input type="password" id="pb"></label><p><button onclick="ganti()">Ganti password</button></p></div>'+(S.role==='admin'&&!S.wajibGanti?'<div class="card"><h3>Tambah / reset pengguna</h3><label>Username<input id="nu"></label><label>Password sementara<input id="np" type="password"></label><label>Peran<select id="nr"><option>petugas</option><option>admin</option></select></label><p><button onclick="call(\'simpanUser\',[S.token,$(\'nu\').value,$(\'np\').value,$(\'nr\').value],()=>alert(\'Tersimpan\'))">Simpan</button></p></div>':'')+'<button onclick="call(\'logout\',[S.token]);S=null;D={};render()">Keluar</button>';
+}
+function ganti(){call('gantiPassword',[S.token,$('pl').value,$('pb').value],()=>{S.wajibGanti=false;page='Ringkasan';reload()})}
+let W=[];
+const tabel=(j,isi)=>'<div class="scroll"><table><tr>'+j.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+(isi.map(b=>'<tr>'+b.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="'+j.length+'">Belum ada data</td></tr>')+'</table></div>';
+function blokTtd(p){
+  const t=(D.TandaTangan||[]).find(r=>r.bulan===bulan&&r.peran===p)||{}, boleh=!/pj$/.test(p)||S.role==='admin';
+  return '<div class="ttd" id="s_'+p+'"><p>'+(/pj$/.test(p)?'Penanggung jawab IPAL':'Petugas IPAL')+'</p>'+(t.ttd?'<img src="'+esc(t.ttd)+'" style="width:100%" alt="tanda tangan"><br><small>Ditandatangani '+esc(t.waktu)+' (akun '+esc(t.akun)+')</small>':'<p><br><br></p>')+'<input id="n_'+p+'" value="'+esc(t.nama)+'" maxlength="60" placeholder="Nama lengkap"'+(boleh?'':' readonly')+'>'+(boleh?'<div class="noprint"><p>'+(t.ttd?'Tanda tangan ulang':'Tanda tangan')+' di kotak ini:</p><canvas id="c_'+p+'" width="300" height="120" onpointerdown="mulai(event)" onpointermove="gores(event)"></canvas><button onclick="bersih(\''+p+'\')">Hapus coretan</button> <button onclick="kirimTtd(\''+p+'\')">Simpan</button></div>':'')+'</div>';
+}
+function titik(e){const c=e.target,k=c.width/c.clientWidth;return [e.offsetX*k,e.offsetY*k]}
+function mulai(e){const c=e.target,g=c.getContext('2d');c.setPointerCapture(e.pointerId);g.lineWidth=2;g.lineCap='round';g.beginPath();g.moveTo(...titik(e))}
+function gores(e){if(!e.buttons)return;const g=e.target.getContext('2d');g.lineTo(...titik(e));g.stroke();e.target.dataset.isi='1'}
+function bersih(p){const c=$('c_'+p);c.getContext('2d').clearRect(0,0,c.width,c.height);delete c.dataset.isi}
+function kirimTtd(p){
+  const c=$('c_'+p);
+  if(!c.dataset.isi)return alert('Tanda tangan dulu di kotak.');
+  call('simpanTtd',[S.token,bulan,p,$('n_'+p).value,c.toDataURL('image/png')],t=>{
+    D.TandaTangan=(D.TandaTangan||[]).filter(r=>!(r.bulan===t.bulan&&r.peran===p)).concat(t);
+    const el=$('s_'+p);if(el&&bulan===t.bulan)el.outerHTML=blokTtd(p);
+  });
+}
+function logCek(){
+  const [th,bl]=bulan.split('-').map(Number), hari=new Date(th,bl,0).getDate();
+  const C=(D.Checklist||[]).filter(r=>r.tanggal.startsWith(bulan)), nilai={}, temuan=[], terisi=Array(hari+1).fill(0);
+  C.forEach(r=>{
+    const d=+r.tanggal.slice(8,10);terisi[d]++;
+    r.hasil.split('\n').forEach(x=>{
+      const m=x.match(/^(.*?): (Baik|Tidak Baik)(?: (.*))?$/), key=m?m[1]:x.split(':')[0];
+      const st=m?(m[2]==='Baik'?'✓':'✗'):'•', lama=nilai[key+'|'+d];
+      if(!lama||st==='✗'||(st==='✓'&&lama==='•'))nilai[key+'|'+d]=st;
+      if(st==='✗'||(m&&m[3])||!m)temuan.push([r.tanggal,r.shift,key,m?m[2]+(m[3]?' · '+m[3]:''):x.split(': ')[1]||'']);
+    });
+    if(r.catatan)temuan.push([r.tanggal,r.shift,'Catatan',r.catatan]);
+  });
+  const tgl=Array.from({length:hari},(_,i)=>i+1);
+  const baris=Object.entries(cek(o=>tgl.some(d=>nilai[o.grup+' - '+o.label+'|'+d]))).flatMap(([g,s])=>[['<b>'+esc(g)+'</b>',...tgl.map(()=>''),'hdr'],...s.split('|').map(x=>[esc(x),...tgl.map(d=>nilai[g+' - '+x+'|'+d]||''),''])]);
+  const nama=new Date(th,bl-1).toLocaleDateString('id',{month:'long',year:'numeric'});
+  return '<style>@page{size:A4 landscape;margin:8mm}.mx td,.mx th{padding:2px 3px;text-align:center;font-size:11px}.mx td:first-child,.mx th:first-child{text-align:left;white-space:normal;min-width:150px}.mx .hdr td{background:#e6eef9}@media print{.mx td,.mx th{border:1px solid #555;font-size:7px}.mx td:first-child{min-width:0}}</style><label class="noprint">Periode<input type="month" value="'+bulan+'" onchange="bulan=this.value;render()"></label><div class="card"><h3>Logbook Checklist Harian IPAL RSUD Beriman Balikpapan</h3><p>Periode: '+nama+' · ✓ Baik · ✗ Tidak Baik · • hanya diisi hasil ukur/keterangan · kosong = tidak diperiksa</p><div class="scroll"><table class="mx"><tr><th>Butir pemeriksaan</th>'+tgl.map(d=>'<th>'+d+'</th>').join('')+'</tr>'+baris.map(b=>'<tr class="'+b.pop()+'">'+b.map(c=>'<td class="'+(c==='✗'?'bad':'')+'">'+(c.startsWith('<b>')||!/^[✓✗•]?$/.test(c)?c:esc(c))+'</td>').join('')+'</tr>').join('')+'<tr><td><b>Jumlah checklist/hari</b></td>'+tgl.map(d=>'<td>'+(terisi[d]||'')+'</td>').join('')+'</tr></table></div><h3>Temuan, hasil ukur, dan catatan</h3>'+tabel(['Tanggal','Shift','Butir','Keterangan'],temuan)+'<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;text-align:center">'+blokTtd('cpetugas')+blokTtd('cpj')+'</div></div><button onclick="print()">Cetak / PDF</button>';
+}
+function logbook(){
+  const h=(D.Harian||[]).filter(r=>r.tanggal.startsWith(bulan));
+  const f=fields('Harian',true).filter(([k,l,t])=>!t&&(h.some(r=>r[k])||(D.Parameter||[]).some(p=>p.id===k&&p.aktif==='ya')));
+  const [th,bl]=bulan.split('-').map(Number);
+  const baris=Array.from({length:new Date(th,bl,0).getDate()},(_,i)=>{
+    const t=bulan+'-'+String(i+1).padStart(2,'0'), x=h.find(r=>r.tanggal===t)||{};
+    return [i+1,...f.map(([k])=>x[k]||''),x.catatan||'',jamTampil(x),x.petugas||''];
+  });
+  const nama=new Date(th,bl-1).toLocaleDateString('id',{month:'long',year:'numeric'});
+  const tg=d=>d.toLocaleDateString('sv'), ref=t=>{const x=(D.Harian||[]).find(q=>q.tanggal===t)||{};return [t.slice(8)+'/'+t.slice(5,7)+'*',...f.map(([k])=>x[k]||''),x.catatan||'',jamTampil(x),x.petugas||'']};
+  const rata=['Rata-rata',...f.map(([k])=>{const v=h.filter(q=>q[k]!==''&&q[k]!==undefined&&!isNaN(q[k])).map(q=>+q[k]);return /^meter/.test(k)||!v.length?'-':(v.reduce((a,b)=>a+b,0)/v.length).toFixed(2)}),'','',''];
+  const semua=[ref(tg(new Date(th,bl-1,0))),...baris,ref(tg(new Date(th,bl,1))),rata];
+  return '<style>@page{size:A4 landscape;margin:8mm}@media print{.log td,.log th{border:1px solid #555;padding:2px;font-size:8px}}</style><label class="noprint">Periode<input type="month" value="'+bulan+'" onchange="bulan=this.value;render()"></label><div class="card log"><h3>Logbook Harian IPAL RSUD Beriman Balikpapan</h3><p>MLE-MBBR · 150 m³/hari · Periode: '+nama+' · Terisi: '+h.length+' hari</p>'+tabel(['Tgl',...f.map(x=>esc(x[1])),'Catatan','Jam input','Petugas'],semua)+'<p><small>* Baris acuan: tanggal terakhir bulan sebelumnya dan tanggal 1 bulan berikutnya, dipakai untuk menghitung debit dari selisih meteran. Tidak ikut dalam rata-rata. Jam input memakai WITA; bila dicatat di hari berbeda dari tanggal datanya (input susulan), tanggal ikut ditampilkan.</small></p><div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;text-align:center">'+blokTtd('petugas')+blokTtd('pj')+'</div></div><button onclick="print()">Cetak / PDF</button>';
+}
+function laporan(){
+  ringkasan(); // mengisi daftar peringatan W untuk periode terpilih
+  const di=n=>(D[n]||[]).filter(r=>(r.tanggal||r.bulan).startsWith(bulan));
+  const h=di('Harian'), P=di('Perawatan').sort((a,b)=>a.tanggal.localeCompare(b.tanggal)), C=di('Checklist');
+  const ops=fields('Harian',true).filter(([k,l,t])=>!t&&(h.some(r=>r[k])||(D.Parameter||[]).some(p=>p.id===k&&p.aktif==='ya'))).map(([k,l])=>{
+    const v=h.filter(r=>r[k]!=='').map(r=>+r[k]); if(!v.length)return [l,'-','-','-','-',0];
+    const t=v.reduce((a,b)=>a+b,0);
+    return [l,(t/v.length).toFixed(2),Math.min(...v),Math.max(...v),['debitIn','debitOut','listrik','klorin','lumpur'].includes(k)?+t.toFixed(2):'-',v.length];
+  });
+  const lab=di('KualitasAir'), I=lab.find(r=>r.titik==='Inlet')||{}, O=lab.find(r=>r.titik==='Outlet')||{};
+  const uji=(D.Opsi||[]).filter(o=>o.jenis==='air'&&(o.aktif==='ya'||lab.some(q=>q[o.id]))).map(o=>{const k=o.id,l=o.label;
+    const a=I[k]||'', b=O[k]||'', m=BM[k];
+    const mn=o.min,mx=o.maks,batas=o.tipe==='pn'?'Negatif':mn!==''&&mx!==''?mn+'–'+mx:mx!==''?'≤ '+mx:mn!==''?'≥ '+mn:'-';
+    const efisiensi=['BOD','COD','TSS','minyak','amonia','fecal'].includes(k)&&+a&&b!==''?((a-b)/a*100).toFixed(1)+'%':'-';
+    return [l,a||'-',b||'-',batas,efisiensi,b===''?'Belum diuji':lewat(k,b)?'Tidak memenuhi':'Memenuhi'];
+  });
+  const tidakBaik=C.flatMap(r=>r.hasil.split('\n').filter(x=>x.includes('Tidak Baik')).map(x=>[r.tanggal,r.shift,x]));
+  const biaya=P.reduce((a,r)=>a+Number(r.biaya),0);
+  const nama=new Date(bulan+'-01T00:00').toLocaleDateString('id',{month:'long',year:'numeric'});
+  return '<label class="noprint">Periode<input type="month" value="'+bulan+'" onchange="bulan=this.value;render()"></label><div class="card"><h2>Laporan Bulanan IPAL</h2><p>RSUD Beriman Balikpapan · MLE-MBBR · 150 m³/hari<br>Periode: '+nama+' · Hari terisi: '+h.length+'</p><h3>1. Operasional</h3>'+tabel(['Indikator','Rata-rata','Min','Maks','Total','Jumlah data'],ops)+
+  '<h3>2. Kualitas air</h3>'+tabel(['Parameter','Inlet','Outlet','Baku mutu','Efisiensi','Status'],uji)+
+  '<h3>3. Perawatan</h3><p>'+P.length+' kegiatan, biaya Rp '+biaya.toLocaleString('id')+'</p>'+tabel(['Tanggal','Unit','Jenis','Uraian','Kondisi','Tindak lanjut'],P.map(r=>[r.tanggal,r.unit,r.jenis,r.uraian,r.kondisi,r.tindakLanjut]))+
+  '<h3>4. Temuan checklist ('+C.length+' checklist terisi)</h3>'+tabel(['Tanggal','Shift','Temuan'],tidakBaik)+
+  '<h3>5. Peringatan</h3>'+tabel(['Uraian'],W.map(x=>[x]))+
+  '<h3>6. Kesimpulan dan rencana tindak lanjut</h3><textarea rows="5" placeholder="Tulis sebelum dicetak"></textarea><div style="display:flex;justify-content:space-between;margin-top:20px;text-align:center"><p>Penyusun<br><br><br><br>(..................)</p><p>Penanggung jawab IPAL<br><br><br><br>(..................)</p></div></div><button onclick="print()">Cetak / PDF</button>';
+}
+const PIL=['debitIn','debitOut','listrik','klorin','lumpur'];
+function analisa(){
+  ringkasan(); // mengisi daftar peringatan W untuk periode ini
+  const [th,bl]=bulan.split('-').map(Number), hari=new Date(th,bl,0).getDate(), nama=new Date(th,bl-1).toLocaleDateString('id',{month:'long',year:'numeric'});
+  const di=n=>(D[n]||[]).filter(q=>(q.tanggal||q.bulan||'').startsWith(bulan));
+  const h=di('Harian'),P=di('Perawatan'),C=di('Checklist'),L=di('KualitasAir');
+  const n2=x=>(+x).toLocaleString('id',{maximumFractionDigits:2}), rp=x=>'Rp '+(+x).toLocaleString('id');
+  const opsW=W.filter(x=>/^\d{4}-/.test(x)), ujiW=W.filter(x=>x.startsWith('Uji outlet')), jdw=W.filter(x=>x.startsWith('Jadwal'));
+  const ket=(o)=>o.tipe==='pn'?'Negatif':o.min!==''&&o.maks!==''?o.min+'–'+o.maks:o.maks!==''?'maks '+o.maks:o.min!==''?'min '+o.min:'tanpa batas';
+  // Operasional
+  const ops=fields('Harian',true).filter(([k,l,t])=>!t&&!/^meter/.test(k)).map(([k,l])=>{
+    const v=h.filter(q=>q[k]!==''&&!isNaN(q[k])).map(q=>+q[k]); if(!v.length)return null;
+    const t=v.reduce((a,b)=>a+b,0);
+    return l+': rata-rata '+n2(t/v.length)+' (terendah '+n2(Math.min(...v))+', tertinggi '+n2(Math.max(...v))+') dari '+v.length+' hari'+(PIL.includes(k)?', total '+n2(t):'')+'.';
+  }).filter(Boolean);
+  const dIn=h.filter(q=>q.debitIn!=='').map(q=>+q.debitIn), rataIn=dIn.length?dIn.reduce((a,b)=>a+b,0)/dIn.length:null;
+  // Kualitas air
+  const air=(D.Opsi||[]).filter(o=>o.jenis==='air'&&(o.aktif==='ya'||L.some(q=>q[o.id]))), I=L.find(q=>q.titik==='Inlet')||{}, O=L.find(q=>q.titik==='Outlet')||{};
+  const uji=air.filter(o=>O[o.id]), ok=uji.filter(o=>!lewat(o.id,O[o.id])), bad=uji.filter(o=>lewat(o.id,O[o.id])), belum=air.filter(o=>o.aktif==='ya'&&!O[o.id]);
+  const ef=air.filter(o=>['BOD','COD','TSS','minyak','amonia','fecal'].includes(o.id)&&+I[o.id]>0&&O[o.id]!=='').map(o=>o.label+' '+n2((I[o.id]-O[o.id])/I[o.id]*100)+'%');
+  const lab=[];
+  if(!O.titik)lab.push('Belum ada hasil uji outlet pada bulan ini.');
+  else{
+    if(ok.length)lab.push('Memenuhi baku mutu: '+ok.map(o=>o.label+' '+O[o.id]).join(', ')+'.');
+    bad.forEach(o=>lab.push('TIDAK MEMENUHI: '+o.label+' '+O[o.id]+' (baku mutu '+ket(o)+').'));
+    if(ef.length)lab.push('Efisiensi penyisihan inlet ke outlet: '+ef.join(', ')+'.');
+    if(belum.length)lab.push('Belum diuji bulan ini: '+belum.map(o=>o.label).join(', ')+'.');
+  }
+  // Perawatan
+  const unit={};P.forEach(q=>unit[q.unit]=(unit[q.unit]||0)+1);
+  const biaya=P.reduce((a,q)=>a+(+q.biaya||0),0), rusak=P.filter(q=>q.kondisi==='Rusak'||q.kondisi==='Perlu perbaikan');
+  const rw=[];
+  if(!P.length)rw.push('Tidak ada kegiatan perawatan tercatat pada bulan ini.');
+  else{
+    rw.push(P.length+' kegiatan perawatan, total biaya '+rp(biaya)+'. Per unit: '+Object.entries(unit).map(([u,c])=>u+' ('+c+')').join(', ')+'.');
+    rusak.forEach(q=>rw.push(q.tanggal+' · '+q.unit+' ('+q.jenis+'): kondisi '+q.kondisi+(q.tindakLanjut?'. Tindak lanjut: '+q.tindakLanjut:'')+'.'));
+  }
+  jdw.forEach(x=>rw.push(x));
+  // Checklist
+  const tb={},cat=[];
+  C.forEach(q=>{q.hasil.split('\n').forEach(l=>{const m=l.match(/^(.*?): Tidak Baik(?: (.*))?$/);if(m)(tb[m[1]]=tb[m[1]]||[]).push(q.tanggal.slice(8)+(m[2]?' ('+m[2]+')':''))});if(q.catatan)cat.push(q.tanggal+': '+q.catatan)});
+  const hrCek=new Set(C.map(q=>q.tanggal)).size, ck=['Checklist terisi '+C.length+' kali pada '+hrCek+' dari '+hari+' hari.'];
+  Object.entries(tb).forEach(([k,v])=>ck.push('Tidak Baik: '+k+' pada tanggal '+v.join(', ')+'.'));
+  if(!Object.keys(tb).length&&C.length)ck.push('Tidak ada butir yang dinilai Tidak Baik.');
+  cat.forEach(x=>ck.push('Catatan '+x));
+  // Kesimpulan dan rekomendasi
+  const masalah=[];
+  if(opsW.length)masalah.push(opsW.length+' kejadian operasi di luar target');
+  if(bad.length)masalah.push('parameter outlet melebihi baku mutu ('+bad.map(o=>o.label).join(', ')+')');
+  if(rusak.length)masalah.push(rusak.length+' unit rusak atau perlu perbaikan');
+  if(Object.keys(tb).length)masalah.push(Object.keys(tb).length+' butir checklist Tidak Baik');
+  const kes=[h.length||L.length||C.length||P.length?(masalah.length?'Kinerja IPAL bulan '+nama+' perlu perhatian pada: '+masalah.join('; ')+'.':'Berdasarkan data yang tercatat, tidak ditemukan penyimpangan pada bulan '+nama+'.'):'Belum ada data pada bulan ini.'];
+  if(h.length<hari)kes.push('Pencatatan harian baru '+h.length+' dari '+hari+' hari, sehingga kesimpulan hanya berlaku untuk data yang terisi.');
+  const has=t=>W.some(x=>x.includes(t)), rek=[];
+  if(has('DO aerob'))rek.push('DO aerob di luar 2–4 mg/L: periksa blower, filter udara, diffuser, dan kebocoran pipa udara, lalu atur suplai udara.');
+  if(has('DO anoksik'))rek.push('DO anoksik tinggi: periksa pompa resirkulasi internal dan mixer.');
+  if(has('rasio resirkulasi'))rek.push('Atur debit pompa resirkulasi agar 2–4 kali debit influen.');
+  if(has('pH outlet'))rek.push('pH outlet di luar 6–9: periksa pH tiap tahap, cari sumber fluktuasi, dan kalibrasi pH meter.');
+  if(has('sisa klor'))rek.push('Sesuaikan dosis klorin agar sisa klor outlet 0,2–1 mg/L; periksa pompa dosing dan stok klorin.');
+  if(has('kapasitas'))rek.push('Debit melebihi 150 m³/hari: periksa kebocoran atau air hujan yang masuk dan tinjau kapasitas IPAL.');
+  bad.forEach(o=>rek.push(({BOD:'BOD melebihi baku mutu: evaluasi beban organik, kondisi media MBBR, dan lumpur; jadwalkan penyedotan bila perlu, lalu uji ulang.',COD:'COD melebihi baku mutu: evaluasi beban organik dan lumpur, lalu uji ulang.',TSS:'TSS melebihi baku mutu: periksa bak sedimentasi dan buang lumpur berlebih.',amonia:'Amonia melebihi baku mutu: pastikan DO aerob cukup untuk nitrifikasi dan resirkulasi ke anoksik berjalan.',minyak:'Minyak dan lemak melebihi baku mutu: bersihkan grease trap lebih sering.',fecal:'Coliform melebihi baku mutu: periksa dosis klor, waktu kontak, dan klorinator.'})[o.id]||o.label+' melebihi baku mutu: telusuri penyebab dan uji ulang dalam 1–3 hari.'));
+  rusak.forEach(q=>rek.push('Prioritaskan perbaikan '+q.unit+' ('+q.kondisi+').'));
+  if(jdw.length)rek.push('Laksanakan perawatan terjadwal yang sudah dekat atau terlewat.');
+  if(Object.keys(tb).length)rek.push('Tindak lanjuti butir checklist Tidak Baik: '+Object.keys(tb).slice(0,5).join('; ')+'.');
+  if(!L.length)rek.push('Jadwalkan uji laboratorium inlet dan outlet.');
+  if(h.length<hari)rek.push('Lengkapi pencatatan harian agar analisa lebih akurat.');
+  rek.push('Kerjakan pekerjaan listrik, mekanik, ruang terbatas, atau bahan kimia sesuai SPO dan gunakan APD. Saran ini disusun otomatis dari aturan umum dan tidak menggantikan penilaian penanggung jawab IPAL.');
+  const ring=['Data harian terisi '+h.length+' dari '+hari+' hari.',rataIn!==null?'Debit influen rata-rata '+n2(rataIn)+' m³/hari ('+n2(rataIn/1.5)+'% dari kapasitas 150 m³/hari).':'Data debit belum tersedia.',opsW.length+' kejadian operasi di luar target.',O.titik?(bad.length?bad.length+' parameter outlet melebihi baku mutu.':'Seluruh parameter outlet yang diuji memenuhi baku mutu.'):'Uji outlet belum tersedia.',P.length+' kegiatan perawatan, '+Object.keys(tb).length+' butir checklist Tidak Baik.'];
+  const sek=[['Ringkasan',ring],['Operasional IPAL',ops.concat(opsW.length?['Kejadian di luar target:'].concat(opsW.slice(0,12),opsW.length>12?['dan '+(opsW.length-12)+' kejadian lainnya (lihat menu Ringkasan).']:[]):['Tidak ada kejadian di luar target pada data yang terisi.'])],['Kualitas Air Limbah',lab],['Perawatan dan Pemeliharaan',rw],['Temuan Checklist',ck],['Analisa dan Kesimpulan',kes],['Rekomendasi dan Tindak Lanjut',rek]];
+  return '<label class="noprint">Periode<input type="month" value="'+bulan+'" onchange="bulan=this.value;render()"></label><div class="card"><h2>Analisa Bulanan IPAL</h2><p>RSUD Beriman Balikpapan · MLE-MBBR · 150 m³/hari<br>Periode: '+nama+'</p>'+sek.map(([j,a],i)=>'<h3>'+(i+1)+'. '+j+'</h3>'+a.map(x=>'<p style="margin:4px 0">'+esc(x)+'</p>').join('')).join('')+'<p><small>Disusun otomatis oleh aplikasi dari data yang tercatat.</small></p></div><button class="noprint" onclick="print()">Cetak / PDF</button>';
+}
+
+setInterval(tickJam,15000);
+render();
+</script></body></html>

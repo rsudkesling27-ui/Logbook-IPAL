@@ -1,0 +1,10 @@
+# Kredensial dan konfigurasi lokal clasp (JANGAN dipublikasikan)
+.clasp.json
+.clasprc.json
+credentials.json
+# Lainnya
+node_modules/
+*.log
+.DS_Store
+*.xlsx
+*.pdf
